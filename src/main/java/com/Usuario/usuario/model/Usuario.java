@@ -23,7 +23,7 @@ public class Usuario {
     @Column(nullable = false, length = 10, unique = true)
     private String run;
     @Column(nullable = false)
-    private boolean pagoAlDia = false;
+    private boolean pagoAlDia;
     @Column
     private Long idMembresia;
 }

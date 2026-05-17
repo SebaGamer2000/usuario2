@@ -34,6 +34,12 @@ public class UsuarioController {
     public ResponseEntity<List<Usuario>> obtenerUsuarios(){
         return ResponseEntity.ok(usuarioService.obtenerUsuarios());
     }
+    @GetMapping("{idUsuario}")
+    public ResponseEntity<UsuarioResponseDTO> findById(@PathVariable Long idUsuario){
+        return usuarioService.findById(idUsuario).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
+
+
 
     // Buscar usuario por RUN
     @GetMapping("/busqueda/{run}")

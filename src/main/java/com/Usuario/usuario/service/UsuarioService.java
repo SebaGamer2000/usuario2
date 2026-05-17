@@ -26,11 +26,14 @@ public class UsuarioService {
 
     private UsuarioResponseDTO mapToDTO(Usuario usuario){
         return new UsuarioResponseDTO(
+                usuario.getIdUsuario(),
                 usuario.getNombre(),
                 usuario.getCorreo(),
-                usuario.getRun()
+                usuario.getRun(),
+                usuario.isPagoAlDia()
         );
     }
+    public Optional<UsuarioResponseDTO> findById(Long idUsuario) {return usuarioRepository.findById(idUsuario).map(this::mapToDTO);}
 
     public UsuarioResponseDTO obtenerPorRUN(String RUN){
         Usuario usuarioEncontrado = usuarioRepository.findByrun(RUN)

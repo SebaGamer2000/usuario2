@@ -12,7 +12,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UsuarioResponseDTO {
+    private Long idUsuario;
     private String nombre;
     private String correo;
     private String run;
+    private boolean pagoAlDia;
 }
